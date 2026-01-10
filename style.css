@@ -1,0 +1,190 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Corpo da página */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f0f4f8;
+}
+
+/* Container do jogo */
+.game-container {
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 550px;
+    max-height: 650px;
+}
+
+/* Cabeçalho */
+.game-header .header-title {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.game-header p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Status do jogo */
+.game-status {
+    margin-bottom: 40px;
+}
+
+.status-list {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0 60px;
+    
+}
+
+.status-list li {
+    font-weight: bold;
+    cursor: pointer;
+    color: #555;
+    transition: color 0.2s;
+}
+
+
+.status-list li:hover {
+    color: #007bff;
+}
+
+/* Reiniciar botão */
+.status-reiniciar {
+    background: transparent; /* Remove o fundo */
+    border: none;           /* Remove a borda (a caixa principal) */
+    outline: none;          /* Remove o contorno que aparece ao clicar */
+    padding: 0;             /* Remove espaços internos */
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Tabuleiro */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    justify-items: center;
+}
+
+/* Container da carta */
+.card{
+    width: 100px;
+    height: 100px;
+    perspective: 1000px; /* perspectiva 3D para o efeito */
+    cursor: pointer;
+}
+
+/* O "miolo" da carta que gira */
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s; /* duração da animação */
+    transform-style: preserve-3d; /* mantém a perspectiva 3D */
+}
+
+.card:hover .card-inner {
+    transform: scale(1.08);
+}
+
+/* Quando a carta está virada */
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Frente e verso da carta */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    backface-visibility: hidden; /* oculta a face de trás quando não visível */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+
+/* Frente */
+.card-front {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Verso */
+.card-back {
+    background-color: #e0e0e0;
+    color: #333;
+    transform: rotateY(180deg); /* gira o verso para ficar invisível até a carta virar */
+}
+/* --------------------------- */
+
+/* ===========================
+   RESPONSIVIDADE - MOBILE
+   =========================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    /* Container do jogo */
+    .game-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
+        max-height: none;
+    }
+
+    /* Cabeçalho */
+    .game-header .header-title {
+        font-size: 1.6rem;
+    }
+
+    .game-header p {
+        font-size: 0.95rem;
+    }
+
+    /* Status */
+    .status-list {
+        padding: 0;
+        gap: 10px;
+        justify-content: space-around;
+        font-size: 0.9rem;
+    }
+
+    /* Tabuleiro */
+    .game-board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    /* Cartas */
+    .card {
+        width: 70px;
+        height: 70px;
+    }
+
+    .card-front,
+    .card-back {
+        font-size: 1.4rem;
+    }
+}
