@@ -1,15 +1,116 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEMORY GAME</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    
 
+<body>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="header-title">Jogo da Memória</h1>
+            <p>Encontre todos os pares de cartas!</p>
+        </div>
+
+        <div class="game-status">
+            <ul class="status-list">
+                <li class="status-tentativas">Tentativas</li>
+                <li class="status-pares">Pares</li>
+                <button class="status-reiniciar" id="resetar">Reiniciar</button>
+            </ul>
+        </div>
+
+        <div class="game-board">
+            <div class="card" data-id="1" data-valor="A">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">A</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="2" data-valor="A">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">A</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="3" data-valor="B">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">B</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="4" data-valor="B">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">B</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="5" data-valor="C">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">C</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="6" data-valor="C">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">C</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="7" data-valor="D">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">D</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="8" data-valor="D">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">D</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="9" data-valor="E">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">E</div>
+                </div>
+            </div>
+
+            <div class="card" data-id="10" data-valor="E">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">E</div>
+                </div>
+            </div>
+            <div class="card" data-id="11" data-valor="F">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">F</div>
+                </div>
+            </div>
+            <div class="card" data-id="12" data-valor="F">
+                <div class="card-inner">
+                    <div class="card-front"></div>
+                    <div class="card-back">F</div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
+
 </html>
